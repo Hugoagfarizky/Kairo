@@ -3,6 +3,8 @@ dist
 dist-electron
 dist-mcp
 release
+release-rust
+.npm-cache-tmp
 src-tauri/target
 src-tauri/gen/schemas
 .DS_Store
