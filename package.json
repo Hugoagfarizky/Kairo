@@ -16,11 +16,13 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.mcp.json --noEmit",
     "test": "vitest run",
     "generate:icon": "node scripts/generate-icon.mjs",
+    "tauri": "tauri",
     "build:win": "npm run generate:icon && npm run build && electron-builder --win",
     "update:desktop": "npm run build:win && powershell -NoProfile -Command \"Start-Process -FilePath '.\\release\\Kairo Setup 1.0.0.exe' -ArgumentList '/S' -Wait\""
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "@tauri-apps/api": "^2.12.5",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -28,6 +30,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.7",
+    "@tauri-apps/cli": "^2.12.6",
     "@types/node": "^22.15.18",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.4",

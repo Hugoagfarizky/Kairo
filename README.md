@@ -1,6 +1,6 @@
 # Kairo
 
-**Kairo** adalah aplikasi desktop Windows (Electron + React + TypeScript + Tailwind CSS) bergaya **Monochrome Bento** untuk melacak project repository GitHub yang belum selesai maupun yang sudah selesai, mengelola checklist sub-task per repo, serta mencatat rencana repo baru — dilengkapi **MCP Server** agar dapat dikelola langsung oleh agen AI.
+**Kairo** adalah aplikasi desktop Windows ringan berbasis **Rust (Tauri v2)** + React + TypeScript + Tailwind CSS bergaya **Monochrome Bento** untuk melacak project repository GitHub yang belum selesai maupun yang sudah selesai, mengelola checklist sub-task per repo, serta mencatat rencana repo baru — dilengkapi **MCP Server** agar dapat dikelola langsung oleh agen AI.
 
 🌐 **Live Web Preview**: https://hugoagfarizky.github.io/Kairo/
 *(Versi web preview menyimpan data di `localStorage` browser; versi desktop menyimpan secara atomik di `%APPDATA%\Kairo\data.json`)*

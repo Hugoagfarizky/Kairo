@@ -184,12 +184,16 @@ function encodeIcoFromPng(pngBuf) {
 
 const outDir = path.resolve(process.cwd(), 'build');
 const publicDir = path.resolve(process.cwd(), 'public');
+const tauriIconsDir = path.resolve(process.cwd(), 'src-tauri', 'icons');
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(publicDir, { recursive: true });
+fs.mkdirSync(tauriIconsDir, { recursive: true });
 const pngBuffer = encodePng(SIZE, SIZE, rgba);
 const icoBuffer = encodeIcoFromPng(pngBuffer);
 
 fs.writeFileSync(path.join(outDir, 'icon.png'), pngBuffer);
 fs.writeFileSync(path.join(outDir, 'icon.ico'), icoBuffer);
 fs.writeFileSync(path.join(publicDir, 'icon.png'), pngBuffer);
-console.log('Generated Kairo build/icon.png, build/icon.ico, and public/icon.png');
+fs.writeFileSync(path.join(tauriIconsDir, 'icon.png'), pngBuffer);
+fs.writeFileSync(path.join(tauriIconsDir, 'icon.ico'), icoBuffer);
+console.log('Generated Kairo icons in build/, public/, and src-tauri/icons/');

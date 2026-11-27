@@ -1,9 +1,15 @@
+import { invoke, isTauri } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 import type { AppData } from '../types/repo';
 import { createDefaultAppData, validateAndSanitizeBackup } from './repoStore';
 
 const LOCAL_STORAGE_KEY = 'repochecklist.data.v1';
 
 export async function loadAppData(): Promise<AppData> {
+  if (isTauri()) {
+    const raw = await invoke<unknown>('load_data');
+    return validateAndSanitizeBackup(raw) ?? createDefaultAppData();
+  }
   if (window.repoApi) {
     const raw = await window.repoApi.loadData();
     return validateAndSanitizeBackup(raw) ?? createDefaultAppData();
@@ -18,6 +24,10 @@ export async function loadAppData(): Promise<AppData> {
 }
 
 export async function saveAppData(data: AppData): Promise<boolean> {
+  if (isTauri()) {
+    const res = await invoke<{ ok: boolean }>('save_data', { data });
+    return Boolean(res?.ok);
+  }
   if (window.repoApi) {
     const res = await window.repoApi.saveData(data);
     return res.ok;
@@ -31,6 +41,10 @@ export async function saveAppData(data: AppData): Promise<boolean> {
 }
 
 export async function openExternalUrl(url: string): Promise<void> {
+  if (isTauri()) {
+    await invoke('open_external', { url });
+    return;
+  }
   if (window.repoApi) {
     await window.repoApi.openExternal(url);
     return;
@@ -41,6 +55,9 @@ export async function openExternalUrl(url: string): Promise<void> {
 export async function exportBackupData(
   data: AppData
 ): Promise<{ canceled: boolean; filePath?: string }> {
+  if (isTauri()) {
+    return invoke<{ canceled: boolean; filePath?: string }>('export_backup', { data });
+  }
   if (window.repoApi) {
     return window.repoApi.exportBackup(data);
   }
@@ -59,6 +76,18 @@ export async function importBackupData(): Promise<{
   data?: AppData;
   error?: string;
 }> {
+  if (isTauri()) {
+    const res = await invoke<{ canceled: boolean; data?: unknown; error?: string }>(
+      'import_backup'
+    );
+    if (res.canceled) return { canceled: true };
+    if (res.error) return { canceled: false, error: res.error };
+    const sanitized = validateAndSanitizeBackup(res.data);
+    if (!sanitized) {
+      return { canceled: false, error: 'Format file backup tidak valid.' };
+    }
+    return { canceled: false, data: sanitized };
+  }
   if (window.repoApi) {
     const res = await window.repoApi.importBackup();
     if (res.canceled) return { canceled: true };
@@ -97,6 +126,9 @@ export async function importBackupData(): Promise<{
 }
 
 export async function getStoragePath(): Promise<string> {
+  if (isTauri()) {
+    return invoke<string>('get_data_path');
+  }
   if (window.repoApi) {
     return window.repoApi.getDataPath();
   }
@@ -104,6 +136,27 @@ export async function getStoragePath(): Promise<string> {
 }
 
 export function subscribeExternalDataChanges(callback: (data: AppData) => void): () => void {
+  if (isTauri()) {
+    let disposed = false;
+    let unlistenFn: (() => void) | null = null;
+    void listen<unknown>('kairo:data-changed', (event) => {
+      if (disposed) return;
+      const sanitized = validateAndSanitizeBackup(event.payload);
+      if (sanitized) {
+        callback(sanitized);
+      }
+    }).then((unlisten) => {
+      if (disposed) {
+        unlisten();
+      } else {
+        unlistenFn = unlisten;
+      }
+    });
+    return () => {
+      disposed = true;
+      unlistenFn?.();
+    };
+  }
   if (!window.repoApi?.onDataChanged) {
     return () => {};
   }
