@@ -1,0 +1,87 @@
+{
+  "name": "kairo",
+  "version": "1.0.0",
+  "description": "Kairo — aplikasi desktop pelacak project repo GitHub (belum selesai & selesai), checklist sub-task, dan rencana repo baru.",
+  "author": "Kairo",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "npm run build:electron && wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:mcp": "tsc -p tsconfig.mcp.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:renderer && npm run build:electron && npm run build:mcp",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.mcp.json --noEmit",
+    "test": "vitest run",
+    "generate:icon": "node scripts/generate-icon.mjs",
+    "build:win": "npm run generate:icon && npm run build && electron-builder --win",
+    "update:desktop": "npm run build:win && powershell -NoProfile -Command \"Start-Process -FilePath '.\\release\\Kairo Setup 1.0.0.exe' -ArgumentList '/S' -Wait\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.4",
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^36.2.1",
+    "electron-builder": "^26.0.12",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.kairo.desktop",
+    "productName": "Kairo",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kairo"
+    },
+    "portable": {
+      "artifactName": "Kairo-${version}-Portable.exe"
+    }
+  }
+}
