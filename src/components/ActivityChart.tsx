@@ -86,7 +86,7 @@ export const ActivityChart: React.FC<ActivityChartProps> = ({ data }) => {
           <path
             d={taskPath}
             fill="none"
-            stroke="var(--text-primary)"
+            stroke="var(--accent-solid)"
             strokeWidth="2.2"
             strokeLinecap="round"
           />

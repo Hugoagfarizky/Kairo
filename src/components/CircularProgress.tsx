@@ -22,7 +22,7 @@ export const RingProgress: React.FC<RingProgressProps> = ({
 
   const trackStroke =
     variant === 'on-dark' ? 'rgba(255, 255, 255, 0.18)' : 'var(--border-strong)';
-  const activeStroke = variant === 'on-dark' ? '#FFFFFF' : 'var(--text-primary)';
+  const activeStroke = variant === 'on-dark' ? '#FFFFFF' : 'var(--accent-solid)';
   const textColor = variant === 'on-dark' ? '#F8F9FB' : 'var(--text-primary)';
 
   return (
@@ -88,9 +88,9 @@ export const ConcentricProgressRing: React.FC<ConcentricProgressRingProps> = ({
   const innerR = Math.max(12, middleR - 8.5);
 
   const rings = [
-    { r: outerR, pct: outerPercent, stroke: 'var(--text-primary)', width: 5 },
-    { r: middleR, pct: middlePercent, stroke: 'var(--text-secondary)', width: 4.5 },
-    { r: innerR, pct: innerPercent, stroke: 'var(--text-muted)', width: 4 },
+    { r: outerR, pct: outerPercent, stroke: 'var(--accent-solid)', width: 5 },
+    { r: middleR, pct: middlePercent, stroke: 'var(--accent-ramp-2)', width: 4.5 },
+    { r: innerR, pct: innerPercent, stroke: 'var(--accent-ramp-3)', width: 4 },
   ];
 
   return (

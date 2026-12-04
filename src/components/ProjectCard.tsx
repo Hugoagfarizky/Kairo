@@ -50,13 +50,13 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               <span
                 className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full shrink-0"
                 style={{
-                  background: isDone ? 'rgba(52, 211, 153, 0.16)' : 'rgba(251, 191, 36, 0.16)',
-                  color: isDone ? '#6ee7b7' : '#fcd34d',
+                  background: isDone ? 'rgba(52, 211, 153, 0.16)' : 'var(--hero-unfinished-bg)',
+                  color: isDone ? '#6ee7b7' : 'var(--hero-unfinished-text)',
                 }}
               >
                 <span
                   className="w-1.5 h-1.5 rounded-full"
-                  style={{ background: isDone ? '#34d399' : '#fbbf24' }}
+                  style={{ background: isDone ? '#34d399' : 'var(--hero-unfinished-dot)' }}
                 />
                 {isDone ? 'Selesai' : 'Belum Selesai'}
               </span>
@@ -136,7 +136,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             >
               <span
                 className="w-1.5 h-1.5 rounded-full shrink-0"
-                style={{ background: isDone ? '#34d399' : '#fbbf24' }}
+                style={{ background: isDone ? '#34d399' : 'var(--hero-unfinished-dot)' }}
               />
               <span>{isDone ? 'Selesai' : 'Belum Selesai'}</span>
               {progress.total > 0 && (

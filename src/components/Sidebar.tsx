@@ -148,7 +148,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span className="flex items-center gap-2.5">
                 <span
                   className="w-2.5 h-2.5 rounded-full"
-                  style={{ background: 'var(--text-primary)' }}
+                  style={{ background: 'var(--status-unfinished)' }}
                 />
                 <span>Belum Selesai</span>
               </span>
@@ -172,7 +172,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span className="flex items-center gap-2.5">
                 <span
                   className="w-2.5 h-2.5 rounded-full"
-                  style={{ background: 'var(--text-muted)' }}
+                  style={{ background: 'var(--status-completed)' }}
                 />
                 <span>Selesai</span>
               </span>

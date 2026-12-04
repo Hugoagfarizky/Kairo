@@ -115,20 +115,20 @@ export const RepoDetailModal: React.FC<RepoDetailModalProps> = ({
                         ? 'rgba(255,255,255,0.14)'
                         : isDone
                           ? 'rgba(52,211,153,0.18)'
-                          : 'rgba(251,191,36,0.18)',
+                          : 'var(--hero-unfinished-bg)',
                     color:
                       entry.kind === 'plan'
                         ? '#F8F9FB'
                         : isDone
                           ? '#6ee7b7'
-                          : '#fcd34d',
+                          : 'var(--hero-unfinished-text)',
                   }}
                 >
                   <span
                     className="w-1.5 h-1.5 rounded-full"
                     style={{
                       background:
-                        entry.kind === 'plan' ? '#F8F9FB' : isDone ? '#34d399' : '#fbbf24',
+                        entry.kind === 'plan' ? '#F8F9FB' : isDone ? '#34d399' : 'var(--hero-unfinished-dot)',
                     }}
                   />
                   {entry.kind === 'plan'

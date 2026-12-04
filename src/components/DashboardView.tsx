@@ -150,7 +150,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
       {/* ROW 1: 3 Signature Bento Cards (Overall Info Dark Card + Weekly Chart + Overall Progress Ring) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4" aria-label="Ringkasan statistik">
-        {/* Card 1: Dark Charcoal Hero Overview ("Overall Information" from reference) */}
+        {/* Card 1: Amber Hero Overview ("Overall Information" from reference) */}
         <div className="bento-hero rounded-[28px] p-5 lg:col-span-5 flex flex-col justify-between min-h-[228px]">
           <div className="flex items-center justify-between">
             <h2 className="text-[15px] font-semibold tracking-tight">Ringkasan Repo</h2>
@@ -284,7 +284,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: 'var(--text-primary)' }}
+                  style={{ background: 'var(--accent-solid)' }}
                 />
                 Sub-task
               </span>
@@ -322,21 +322,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: 'var(--text-primary)' }}
+                  style={{ background: 'var(--accent-solid)' }}
                 />
                 Task ({stats.taskCompletionRate}%)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: 'var(--text-secondary)' }}
+                  style={{ background: 'var(--accent-ramp-2)' }}
                 />
                 Repo ({stats.projectCompletionRate}%)
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span
                   className="w-2 h-2 rounded-full"
-                  style={{ background: 'var(--text-muted)' }}
+                  style={{ background: 'var(--accent-ramp-3)' }}
                 />
                 Rencana ({stats.totalPlans})
               </span>

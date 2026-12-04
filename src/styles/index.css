@@ -11,55 +11,68 @@
     color-scheme: light;
   }
 
-  /* Monochrome Bento Design Tokens (Light = iDraft reference, Dark = Obsidian Bento) */
-  --canvas-bg: light-dark(#e9ebee, #101113);
+  /*
+   * Amber Bento Design Tokens. Amber is Kairo's brand hue (same family as Vaulty's
+   * violet and Nexo's teal): accents and the hero cards take it from the logo tile,
+   * neutrals lean slightly warm to sit with it.
+   */
+  --canvas-bg: light-dark(#edeae6, #12100e);
   --canvas-glow-1: light-dark(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.04));
-  --canvas-glow-2: light-dark(rgba(180, 186, 196, 0.35), rgba(0, 0, 0, 0.45));
+  --canvas-glow-2: light-dark(rgba(217, 119, 6, 0.1), rgba(0, 0, 0, 0.45));
 
-  --surface-sidebar: light-dark(#ffffff, #17181b);
-  --surface-card: light-dark(#ffffff, #1b1d21);
-  --surface-frosted: light-dark(rgba(255, 255, 255, 0.56), rgba(32, 34, 39, 0.72));
-  --surface-subtle: light-dark(#f3f4f6, #23262c);
-  --surface-tile: light-dark(#e5e7eb, #262930);
-  --surface-tile-hover: light-dark(#dcdfe5, #2f333c);
+  --surface-sidebar: light-dark(#ffffff, #1a1714);
+  --surface-card: light-dark(#ffffff, #1e1a17);
+  --surface-frosted: light-dark(rgba(255, 255, 255, 0.56), rgba(36, 31, 27, 0.72));
+  --surface-subtle: light-dark(#f6f3ef, #282320);
+  --surface-tile: light-dark(#ebe6e0, #2c2723);
+  --surface-tile-hover: light-dark(#e2dbd3, #36302b);
 
-  /* Signature Charcoal Hero & Project Cards */
-  --surface-hero: light-dark(#1a1b1e, #212329);
-  --surface-hero-elevated: light-dark(#24262b, #2a2d35);
-  --surface-hero-tile: light-dark(#e8eaee, #15171a);
-  --surface-hero-tile-text: light-dark(#18191b, #f3f4f6);
-  --surface-hero-tile-muted: light-dark(#52565e, #9ca3af);
+  /* Signature Amber Hero & Project Cards (the logo tile's deep amber) */
+  --surface-hero: light-dark(#6a2c08, #2b1a0d);
+  --surface-hero-elevated: light-dark(#7c3810, #382313);
+  --surface-hero-tile: light-dark(#fff4e2, #1c130b);
+  --surface-hero-tile-text: light-dark(#3d1c05, #fbe9d0);
+  --surface-hero-tile-muted: light-dark(#8a5a2e, #b89a7c);
 
-  --text-primary: light-dark(#16171a, #f4f5f7);
-  --text-secondary: light-dark(#5f646e, #9ca3af);
-  --text-muted: light-dark(#8b919d, #6b7280);
-  --text-on-hero: #f8f9fb;
-  --text-on-hero-muted: #a1a7b3;
+  --text-primary: light-dark(#1c1712, #f6f2ed);
+  --text-secondary: light-dark(#675e55, #a89f95);
+  --text-muted: light-dark(#8f857b, #7d7369);
+  --text-on-hero: #fff8ef;
+  --text-on-hero-muted: #f0c9a0;
 
-  --accent-solid: light-dark(#1a1b1e, #f4f5f7);
-  --accent-solid-hover: light-dark(#2c2e33, #ffffff);
-  --accent-solid-text: light-dark(#ffffff, #141518);
+  --accent-solid: light-dark(#b45309, #f59e0b);
+  --accent-solid-hover: light-dark(#92400e, #fbbf24);
+  --accent-solid-text: light-dark(#ffffff, #2a1503);
+  /* Second and third amber steps for charts and concentric rings */
+  --accent-ramp-2: light-dark(#f59e0b, #d97706);
+  --accent-ramp-3: light-dark(#fcd34d, #92400e);
 
-  --border-subtle: light-dark(rgba(22, 23, 26, 0.07), rgba(255, 255, 255, 0.08));
-  --border-strong: light-dark(rgba(22, 23, 26, 0.16), rgba(255, 255, 255, 0.16));
-  --border-dashed: light-dark(rgba(22, 23, 26, 0.24), rgba(255, 255, 255, 0.2));
+  --border-subtle: light-dark(rgba(28, 23, 18, 0.07), rgba(255, 255, 255, 0.08));
+  --border-strong: light-dark(rgba(28, 23, 18, 0.16), rgba(255, 255, 255, 0.16));
+  --border-dashed: light-dark(rgba(28, 23, 18, 0.24), rgba(255, 255, 255, 0.2));
 
-  --status-unfinished: light-dark(#d97706, #fbbf24);
+  /* "Belum selesai" is sky blue so it never reads as the amber brand colour. */
+  --status-unfinished: light-dark(#0284c7, #38bdf8);
   --status-completed: light-dark(#059669, #34d399);
   --danger: light-dark(#dc2626, #f87171);
 
+  /* Status chips drawn on the amber hero cards */
+  --hero-unfinished-dot: #7dd3fc;
+  --hero-unfinished-text: #bae6fd;
+  --hero-unfinished-bg: rgba(125, 211, 252, 0.18);
+
   --shadow-card: light-dark(
-    0 10px 30px -16px rgba(17, 24, 39, 0.12),
+    0 10px 30px -16px rgba(60, 30, 8, 0.12),
     0 12px 32px -14px rgba(0, 0, 0, 0.55)
   );
   --shadow-float: light-dark(
-    0 16px 36px -18px rgba(17, 24, 39, 0.16),
+    0 16px 36px -18px rgba(60, 30, 8, 0.16),
     0 18px 40px -16px rgba(0, 0, 0, 0.65)
   );
 
   /* Accessible scrollbar tokens (>= 3:1 contrast against track) */
-  --scrollbar-thumb: light-dark(#717784, #6b7280);
-  --scrollbar-track: light-dark(#e9ebee, #141518);
+  --scrollbar-thumb: light-dark(#7a7067, #7d7369);
+  --scrollbar-track: light-dark(#edeae6, #12100e);
 }
 
 * {
@@ -142,7 +155,7 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(12, 13, 16, 0.56);
+  background: rgba(20, 14, 8, 0.56);
   backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
@@ -194,6 +207,6 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--text-primary);
+  outline: 2px solid var(--accent-solid);
   outline-offset: 2px;
 }
