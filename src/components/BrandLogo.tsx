@@ -5,44 +5,32 @@ interface BrandLogoProps {
 }
 
 /**
- * Kairo Geometric Parallel Mark — sleek minimalist company emblem.
+ * The Kairo mark (same as public/kairo-logo.svg): amber tile, white stem and two
+ * tinted blades. Shares its tile and construction with the Vaulty and Nexo marks.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({ size = 36 }) => {
   return (
-    <div
-      className="rounded-[12px] inline-flex items-center justify-center shrink-0"
-      style={{
-        width: size,
-        height: size,
-        background: 'var(--accent-solid)',
-        color: 'var(--accent-solid-text)',
-      }}
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 128 128"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="shrink-0"
       aria-hidden="true"
     >
-      <svg
-        width={Math.round(size * 0.62)}
-        height={Math.round(size * 0.62)}
-        viewBox="0 0 32 32"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Left slanted architectural stem */}
-        <path
-          d="M7.8 4.5H12.2L11 27.5H6.6L7.8 4.5Z"
-          fill="currentColor"
-        />
-        {/* Upper parallel diagonal blade */}
-        <path
-          d="M20.2 4.5H26L16.4 15.6H11.6L20.2 4.5Z"
-          fill="currentColor"
-        />
-        {/* Lower parallel diagonal blade with subtle tonal contrast */}
-        <path
-          d="M14.4 16.6H19.4L26.4 27.5H20.6L14.4 16.6Z"
-          fill="currentColor"
-          fillOpacity="0.62"
-        />
-      </svg>
-    </div>
+      <defs>
+        <linearGradient id="kairo-tile" x1="20" y1="4" x2="108" y2="124" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#C2600C" />
+          <stop offset="100%" stopColor="#7A3208" />
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#kairo-tile)" />
+      <g transform="translate(12 12.8) scale(0.8)">
+        <polygon points="18,108 46,108 54,20 26,20" fill="#FFFFFF" />
+        <polygon points="82,20 112,20 66,66 40,66" fill="#FDE68A" />
+        <polygon points="56,70 84,70 112,108 82,108" fill="#FCD34D" />
+      </g>
+    </svg>
   );
 };
