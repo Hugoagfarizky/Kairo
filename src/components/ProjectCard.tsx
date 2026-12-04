@@ -24,6 +24,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const ringLabel =
     progress.total > 0 ? `${progress.completed}/${progress.total}` : isDone ? '✓' : '0/0';
   const remainingCount = progress.total - progress.completed;
+  const statusColor = isDone ? 'var(--status-completed)' : 'var(--status-unfinished)';
+  // Marking done is the main action (amber); reopening a finished repo stays quiet.
+  const toggleStyle: React.CSSProperties = isDone
+    ? { background: 'var(--surface-subtle)', color: 'var(--text-primary)' }
+    : { background: 'var(--accent-solid)', color: 'var(--accent-solid-text)' };
 
   if (viewMode === 'list') {
     return (
@@ -37,10 +42,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             onOpen(repo.id);
           }
         }}
-        className="bento-hero rounded-[20px] px-5 py-3.5 flex items-center justify-between gap-4 transition-transform hover:-translate-y-0.5 cursor-pointer"
+        className="bento-card rounded-[20px] px-5 py-3.5 flex items-center justify-between gap-4 transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)] cursor-pointer"
       >
         <div className="flex items-center gap-3.5 min-w-0 flex-1">
-          <RingProgress percent={progress.percent} label={ringLabel} size={40} strokeWidth={3} />
+          <RingProgress percent={progress.percent} label={ringLabel} size={40} strokeWidth={3} variant="on-light" />
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <span className="font-semibold text-[14.5px] truncate">{repo.name}</span>
@@ -50,18 +55,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               <span
                 className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full shrink-0"
                 style={{
-                  background: isDone ? 'rgba(52, 211, 153, 0.16)' : 'var(--hero-unfinished-bg)',
-                  color: isDone ? '#6ee7b7' : 'var(--hero-unfinished-text)',
+                  background: `color-mix(in srgb, ${statusColor} 12%, transparent)`,
+                  color: statusColor,
                 }}
               >
                 <span
                   className="w-1.5 h-1.5 rounded-full"
-                  style={{ background: isDone ? '#34d399' : 'var(--hero-unfinished-dot)' }}
+                  style={{ background: statusColor }}
                 />
                 {isDone ? 'Selesai' : 'Belum Selesai'}
               </span>
             </div>
-            <p className="text-[12px] truncate mt-0.5" style={{ color: 'var(--text-on-hero-muted)' }}>
+            <p className="text-[12px] truncate mt-0.5" style={{ color: 'var(--text-secondary)' }}>
               {repo.description ||
                 (progress.total > 0
                   ? remainingCount > 0
@@ -81,7 +86,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 onOpenUrl(repo.repoUrl!);
               }}
               className="w-8 h-8 rounded-full inline-flex items-center justify-center transition-colors"
-              style={{ background: 'rgba(255,255,255,0.1)', color: '#F8F9FB' }}
+              style={{ background: 'var(--surface-subtle)', color: 'var(--text-secondary)' }}
               title={`Buka ${repo.repoUrl}`}
               aria-label={`Buka link GitHub ${repo.name}`}
             >
@@ -95,10 +100,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               onToggleStatus(repo.id);
             }}
             className="h-8 px-3.5 rounded-full text-[11.5px] font-medium inline-flex items-center gap-1.5 transition-colors"
-            style={{
-              background: isDone ? 'rgba(255,255,255,0.12)' : '#F8F9FB',
-              color: isDone ? '#F8F9FB' : '#18191B',
-            }}
+            style={toggleStyle}
           >
             {isDone ? <RotateCcw size={12} /> : <Check size={13} />}
             <span>{isDone ? 'Lanjutkan Lagi' : 'Tandai Selesai'}</span>
@@ -119,7 +121,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           onOpen(repo.id);
         }
       }}
-      className="bento-hero rounded-[24px] p-5 flex flex-col justify-between min-h-[168px] transition-all hover:-translate-y-0.5 cursor-pointer group"
+      className="bento-card rounded-[24px] p-5 flex flex-col justify-between min-h-[168px] transition-all hover:-translate-y-0.5 hover:border-[var(--border-strong)] cursor-pointer group"
     >
       <div>
         <div className="flex items-start justify-between gap-3">
@@ -132,11 +134,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
             <div
               className="inline-flex items-center gap-1.5 text-[12px] mt-1.5"
-              style={{ color: 'var(--text-on-hero-muted)' }}
+              style={{ color: 'var(--text-secondary)' }}
             >
               <span
                 className="w-1.5 h-1.5 rounded-full shrink-0"
-                style={{ background: isDone ? '#34d399' : 'var(--hero-unfinished-dot)' }}
+                style={{ background: statusColor }}
               />
               <span>{isDone ? 'Selesai' : 'Belum Selesai'}</span>
               {progress.total > 0 && (
@@ -147,16 +149,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
           </div>
 
-          <RingProgress percent={progress.percent} label={ringLabel} size={44} strokeWidth={3.2} />
+          <RingProgress percent={progress.percent} label={ringLabel} size={44} strokeWidth={3.2} variant="on-light" />
         </div>
 
         <p
           className="text-[12px] leading-relaxed mt-3 line-clamp-2"
-          style={{ color: 'var(--text-on-hero-muted)' }}
+          style={{ color: 'var(--text-secondary)' }}
         >
           {repo.description ? (
             <>
-              <span className="font-medium text-white/85">Catatan: </span>
+              <span className="font-medium" style={{ color: 'var(--text-primary)' }}>Catatan: </span>
               {repo.description}
             </>
           ) : progress.total > 0 ? (
@@ -175,7 +177,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
       <div
         className="flex items-center justify-between gap-2 pt-3 mt-3 border-t"
-        style={{ borderColor: 'rgba(255,255,255,0.09)' }}
+        style={{ borderColor: 'var(--border-subtle)' }}
       >
         {repo.repoUrl ? (
           <button
@@ -184,15 +186,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               e.stopPropagation();
               onOpenUrl(repo.repoUrl!);
             }}
-            className="inline-flex items-center gap-1 text-[11.5px] opacity-75 hover:opacity-100 truncate max-w-[145px]"
-            style={{ color: '#E5E7EB' }}
+            className="inline-flex items-center gap-1 text-[11.5px] truncate max-w-[145px] transition-colors hover:text-[var(--text-primary)]"
+            style={{ color: 'var(--text-secondary)' }}
             title={repo.repoUrl}
           >
             <ExternalLink size={12} className="shrink-0" />
             <span className="truncate">Buka GitHub</span>
           </button>
         ) : (
-          <span className="text-[11px] opacity-55">
+          <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
             {new Date(repo.updatedAt).toLocaleDateString('id-ID', {
               day: 'numeric',
               month: 'short',
@@ -207,10 +209,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             onToggleStatus(repo.id);
           }}
           className="h-7 px-3 rounded-full text-[11px] font-medium inline-flex items-center gap-1 transition-colors shrink-0"
-          style={{
-            background: isDone ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.92)',
-            color: isDone ? '#F8F9FB' : '#18191B',
-          }}
+          style={toggleStyle}
         >
           {isDone ? <RotateCcw size={11} /> : <Check size={12} />}
           <span>{isDone ? 'Belum Selesai' : 'Selesai'}</span>
