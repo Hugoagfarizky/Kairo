@@ -1,4 +1,18 @@
-# Kairo
+<div align="center">
+  <img src="public/kairo-logo.svg" alt="Kairo Logo" width="88" height="88" />
+  <h1>Kairo</h1>
+  <p><strong>Pelacak Project Repo GitHub &amp; Rencana Repo Lokal berbasis Rust, Tauri v2, dan Built-in MCP</strong></p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Rust-Core-D97706?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
+    <img src="https://img.shields.io/badge/Tauri-v2-C2600C?style=flat-square&logo=tauri&logoColor=white" alt="Tauri v2" />
+    <img src="https://img.shields.io/badge/React-19%20%2B%20TypeScript-92400E?style=flat-square&logo=react&logoColor=white" alt="React + TypeScript" />
+    <img src="https://img.shields.io/badge/MCP-AI%20Agent%20Ready-F59E0B?style=flat-square" alt="MCP Ready" />
+    <img src="https://img.shields.io/badge/Local--First-Atomic%20JSON-6A2C08?style=flat-square" alt="Local-First" />
+  </p>
+</div>
+
+---
 
 **Kairo** adalah aplikasi desktop Windows ringan berbasis **Rust (Tauri v2)** + React + TypeScript + Tailwind CSS bergaya **Amber Bento** untuk melacak project repository GitHub yang belum selesai maupun yang sudah selesai, mengelola checklist sub-task per repo, serta mencatat rencana repo baru — dilengkapi **MCP Server** agar dapat dikelola langsung oleh agen AI.
 
